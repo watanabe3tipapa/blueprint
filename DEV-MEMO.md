@@ -105,3 +105,67 @@ URL → fetch (User-Agent付き) → jsdomでパース → Readability.parse() �
 - ポータルから blueprint.css を参照するときは `assets/blueprint.css`（dist/ からの相対）
 - `add-site.yml` の `workflow_dispatch` には `repository_dispatch` の権限が必要。GitHub PAT を secret に設定するか、public repo では actions workflow の直接起動が可能。
 - Readability が取得できないページは `content: '<p>No content extracted.</p>'` でフォールバック
+
+## GitHub 公開情報
+
+| 項目 | 値 |
+|---|---|
+| リモートリポジトリ | `https://github.com/watanabe3tipapa/blueprint` |
+| GitHub Pages URL | `https://watanabe3tipapa.github.io/blueprint/` |
+| 初回コミット | `56056e7` (32 files, 2302 insertions) |
+
+### push / 初回デプロイ手順（実施済み）
+
+```bash
+git init
+git add .
+git commit -m "Initial commit: Blueprint URL converter"
+gh repo create watanabe3tipapa/blueprint --public --source=. --remote=origin --push
+# または既存リポジトリの場合:
+# git remote add origin https://github.com/watanabe3tipapa/blueprint.git
+# git push -u origin main
+```
+
+push 後、GitHub Actions の `build-deploy.yml` が自動起動:
+1. `npm ci` + `npm run build` で全サイト変換 & アセットコピー & ポータル生成
+2. `peaceiris/actions-gh-pages` で `dist/` → `gh-pages` ブランチにデプロイ
+3. GitHub Pages が再デプロイ → `https://watanabe3tipapa.github.io/blueprint/` で公開
+
+### サイト追加フロー
+
+1. **CLI (ローカル)**: `node src/cli.js add <slug> <url>` → commit → push
+2. **GitHub Actions (Web)**: Actions タブ → Add Site → Run workflow → slug / url 入力
+3. **Webポータル**: `dist/index.html` → フォーム送信 → GitHub API (workflow_dispatch) 起動
+4. いずれの場合も `build-deploy.yml` が発火し、gh-pages に自動デプロイ
+
+### テンプレートファイル一覧（READMEテンプレートリポジトリ準拠）
+
+```
+blueprint/
+├── README.md              # 英語版 README
+├── README_ja.md           # 日本語版 README
+├── CONTRIBUTING.md        # コントリビューションガイド (英語)
+├── CONTRIBUTING_ja.md     # コントリビューションガイド (日本語)
+├── CODE_OF_CONDUCT.md     # 行動規範 (英語)
+├── CODE_OF_CONDUCT_ja.md  # 行動規範 (日本語)
+├── SECURITY.md            # セキュリティポリシー (英語)
+├── SECURITY_ja.md         # セキュリティポリシー (日本語)
+├── CHANGELOG.md           # 変更履歴 (Keep a Changelog 準拠)
+└── .github/
+    ├── FUNDING.yml              # スポンサー設定
+    ├── ISSUE_TEMPLATE/
+    │   ├── bug_report.md        # バグ報告テンプレート
+    │   └── feature_request.md   # 機能リクエストテンプレート
+    ├── PULL_REQUEST_TEMPLATE.md # PRテンプレート
+    └── workflows/
+        ├── build-deploy.yml     # メインCI/CD（変換→デプロイ）
+        ├── add-site.yml         # URL追加ワークフロー
+        └── test.yml            # テストワークフロー
+```
+
+## Phase 2 候补 (未着手)
+
+- 画像のBlueprint化（2値化/白線化）の改善
+- コードブロック/テーブルの専用スタイル強化
+- キャッシュ戦略（同一URLの再変換スキップ）
+- Cloudflare Worker 方式の Webフォーム（リアルタイム変換プレビュー）
