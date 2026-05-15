@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>main — Blueprint</title>
+  <link rel="stylesheet" href="../assets/blueprint.css">
+</head>
+<body>
+  <header class="bp-header">
+    <div class="bp-container">
+      <h1 class="bp-title">main</h1>
+    </div>
+  </header>
+
+  <main class="bp-content bp-container">
+    <div id="readability-page-1" class="page">
+    <!-- Boot screen -->
+    <div id="boot-screen">
+        <div>
+          <svg viewBox="0 0 128 128" width="80" height="80">
+            <rect x="8" y="8" width="112" height="112" fill="#bdbdbd" stroke="#888" stroke-width="2"></rect>
+            <rect x="20" y="30" width="88" height="60" fill="#d6d6d6" stroke="#999" stroke-width="1"></rect>
+            <text x="64" y="70" text-anchor="middle" font-size="36" font-weight="bold" fill="#333">
+              Mac
+            </text>
+          </svg>
+          <p>Mac OS 9</p>
+        </div>
+        <div>
+          
+          <p>Starting...</p>
+        </div>
+      </div>
+
+    <!-- Menu bar -->
+    <div id="menubar">
+      
+      <div id="menubar-items">
+        <p>Finder</p>
+        <p>File</p>
+        <p>Edit</p>
+        <p>View</p>
+        <p>Special</p>
+      </div>
+      
+    </div>
+
+    <!-- Desktop -->
+    <div id="desktop">
+      <!-- Ticker -->
+      <div id="ticker">
+        <p>watanabe3ti.com</p>
+      </div>
+
+      <!-- Desktop icons -->
+      
+
+      <!-- Windows container -->
+      
+
+      <!-- Trash -->
+      <div id="trash">
+        
+        <p>Trash</p>
+      </div>
+    </div>
+
+    <!-- Dock -->
+    
+
+    <!-- Window template -->
+    <template id="window-template">
+      <div class="window">
+        <div class="titlebar">
+          <div class="controls">
+            <button class="ctrl close" title="Close">
+              <svg viewBox="0 0 12 12" width="10" height="10">
+                <path fill="#333" d="M1 1l10 10M11 1L1 11" stroke="#333" stroke-width="1.5"></path>
+              </svg>
+            </button>
+            <button class="ctrl minimize" title="Minimize">
+              <svg viewBox="0 0 12 12" width="10" height="10">
+                <line x1="2" y1="6" x2="10" y2="6" stroke="#333" stroke-width="1.5"></line>
+              </svg>
+            </button>
+            <button class="ctrl zoom" title="Zoom">
+              <svg viewBox="0 0 12 12" width="10" height="10">
+                <rect x="2" y="2" width="8" height="8" fill="none" stroke="#333" stroke-width="1.5"></rect>
+              </svg>
+            </button>
+          </div>
+          <div class="title">Window</div>
+        </div>
+        <div class="content"></div>
+        <div class="resize-handle"></div>
+      </div>
+    </template>
+
+    <!-- Context menu template -->
+    <template id="context-menu-template">
+      <div class="context-menu">
+        <div class="item" data-action="new-folder">New Folder</div>
+        <div class="item" data-action="refresh">Refresh</div>
+      </div>
+    </template>
+
+    
+  
+
+</div>
+  </main>
+
+  <footer class="bp-footer">
+    <div class="bp-container">
+      <hr class="bp-hr">
+      <p class="bp-meta">
+        <span>Blueprinted from <a href="https://watanabe3ti.com">https://watanabe3ti.com</a></span>
+        <span class="bp-sep">|</span>
+        <span>main</span>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
