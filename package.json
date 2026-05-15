@@ -1,0 +1,23 @@
+{
+  "name": "blueprint",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build-all.js",
+    "add": "node src/cli.js add",
+    "remove": "node src/cli.js remove",
+    "list": "node src/cli.js list",
+    "rebuild": "node src/cli.js build",
+    "blueprint": "node src/cli.js"
+  },
+  "dependencies": {
+    "@mozilla/readability": "^0.5.0",
+    "commander": "^12.0.0",
+    "jsdom": "^24.0.0",
+    "nunjucks": "^3.2.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

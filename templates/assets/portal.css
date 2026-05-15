@@ -1,0 +1,113 @@
+/* Portal-specific styles */
+.site-list {
+  list-style: none;
+  padding: 0;
+}
+
+.site-list li {
+  border: 1px solid var(--bp-border);
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.site-list li a {
+  color: var(--bp-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-list li a:hover {
+  opacity: 0.8;
+}
+
+.site-list .site-slug {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+.site-list-empty {
+  opacity: 0.6;
+  font-style: italic;
+}
+
+.add-form {
+  border: 1px solid var(--bp-border);
+  padding: 24px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px 12px;
+  background: rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--bp-border);
+  color: var(--bp-text);
+  font-family: var(--bp-font);
+  font-size: 1rem;
+  outline: none;
+}
+
+.form-group input:focus {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.form-group input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.btn {
+  background: transparent;
+  border: 2px solid var(--bp-border);
+  color: var(--bp-text);
+  font-family: var(--bp-font);
+  font-size: 1rem;
+  padding: 10px 24px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.btn:hover {
+  background: var(--bp-border);
+  color: var(--bp-bg);
+}
+
+.status {
+  margin-top: 16px;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.status.error {
+  color: #ff6b6b;
+}
+
+.status.success {
+  color: #a0ffa0;
+}
+
+.instructions {
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px dashed var(--bp-border);
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.instructions code {
+  display: inline-block;
+  background: rgba(0, 0, 0, 0.15);
+  padding: 2px 6px;
+}

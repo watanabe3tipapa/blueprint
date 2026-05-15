@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} — Blueprint</title>
+  <link rel="stylesheet" href="../assets/blueprint.css">
+</head>
+<body>
+  <header class="bp-header">
+    <div class="bp-container">
+      <h1 class="bp-title">{{ title }}</h1>
+    </div>
+  </header>
+
+  <main class="bp-content bp-container">
+    {{ content | safe }}
+  </main>
+
+  <footer class="bp-footer">
+    <div class="bp-container">
+      <hr class="bp-hr">
+      <p class="bp-meta">
+        <span>Blueprinted from <a href="{{ sourceUrl }}">{{ sourceUrl }}</a></span>
+        <span class="bp-sep">|</span>
+        <span>{{ slug }}</span>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

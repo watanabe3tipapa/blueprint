@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blueprint — Portal</title>
+  <link rel="stylesheet" href="assets/blueprint.css">
+  <link rel="stylesheet" href="assets/portal.css">
+</head>
+<body>
+  <header class="bp-header">
+    <div class="bp-container">
+      <h1 class="bp-title">BLUEPRINT PORTAL</h1>
+    </div>
+  </header>
+
+  <main class="bp-content bp-container">
+    <section>
+      <h2>─ Managed Sites ─</h2>
+      <ul id="site-list" class="site-list">
+        <li>Loading...</li>
+      </ul>
+    </section>
+
+    <section style="margin-top: 40px;">
+      <h2>─ Add New Site ─</h2>
+      <form id="add-form" class="add-form">
+        <div class="form-group">
+          <label for="slug"> Slug</label>
+          <input type="text" id="slug" name="slug" placeholder="my-site" required>
+        </div>
+        <div class="form-group">
+          <label for="url"> URL</label>
+          <input type="url" id="url" name="url" placeholder="https://example.com" required>
+        </div>
+        <button type="submit" class="btn">Convert</button>
+      </form>
+      <p id="status" class="status"></p>
+    </section>
+  </main>
+
+  <footer class="bp-footer">
+    <div class="bp-container">
+      <hr class="bp-hr">
+      <p class="bp-meta">Blueprint — URLを青写真デザインに変換</p>
+    </div>
+  </footer>
+
+  <script src="assets/portal.js"></script>
+</body>
+</html>
