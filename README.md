@@ -15,15 +15,23 @@
 
 Convert any web page URL into a blueprint-style static page with a two-color (sky blue `#2a6ba0` + white) grid design.
 
-## Features
+## Overview
 
-- **URL → Blueprint** — Fetches any URL, extracts main content via Readability, wraps in a blueprint theme
-- **CLI Tool** — `add`, `remove`, `list`, `build` commands for site management
-- **Web Portal** — Browser-based UI to view managed sites and trigger conversions via GitHub Actions
-- **Multi-Site Management** — Manage multiple URLs simultaneously; rebuild all with one command
-- **GitHub Actions CI/CD** — Automatic conversion & deployment to GitHub Pages on push
+Blueprint fetches a target URL, extracts the main article/content using Readability, and renders it into a simple blueprint-themed static page. It provides a command-line workflow for managing multiple sites and includes a small web portal for browsing managed entries. The project can be built to produce a static site suitable for GitHub Pages.
 
-## Installation
+## Main features
+
+- URL → Blueprint: fetch a URL, extract main content (Readability), and render with a blueprint theme
+- CLI tool: add, remove, list, build commands to manage sites
+- Web portal: a browser-based UI to view managed sites and trigger conversions
+- Multi-site management: manage multiple URLs and rebuild all with one command
+- CI/CD: GitHub Actions workflows are included to automate conversion and deployment
+
+## Quick start
+
+Prerequisites: Node.js (the project declares engines >=18 in package.json).
+
+Installation
 
 ```bash
 git clone https://github.com/watanabe3tipapa/blueprint.git
@@ -31,7 +39,11 @@ cd blueprint
 npm install
 ```
 
-## Usage
+Usage
+
+You can invoke the CLI directly or via the npm scripts defined in package.json.
+
+Examples (direct invocation):
 
 ```bash
 # Add a URL and convert it
@@ -51,7 +63,16 @@ node src/cli.js remove my-site
 npm run build
 ```
 
-### CLI Reference
+Available npm scripts (as declared in package.json):
+
+- npm run build — run the full build (tools/build-all.js)
+- npm run add — shorthand for node src/cli.js add
+- npm run remove — shorthand for node src/cli.js remove
+- npm run list — shorthand for node src/cli.js list
+- npm run rebuild — shorthand for node src/cli.js build
+- npm run blueprint — shorthand for node src/cli.js
+
+### CLI reference
 
 | Command | Description |
 |---|---|
@@ -60,18 +81,17 @@ npm run build
 | `blueprint list` | List all managed sites |
 | `blueprint build [slug]` | Rebuild all or a specific site |
 
-### Web Portal
+## Web portal
 
-Open `dist/index.html` to browse managed sites and add new URLs.  
-Form submission triggers a GitHub Actions workflow that converts and deploys automatically.
+Open the generated `dist/index.html` in a browser to browse managed sites and add new URLs. Submitting the portal form is implemented to trigger the conversion workflow in the repository's CI/CD setup.
 
-### Project Structure
+## Project structure (high level)
 
 ```
 blueprint/
 ├── src/                 # Core logic
 │   ├── cli.js           # CLI entry point
-│   ├── convert.js       # fetch &#8594; extract &#8594; render &#8594; write
+│   ├── convert.js       # fetch → extract → render → write
 │   ├── extract.js       # Readability wrapper
 │   ├── render.js        # Nunjucks template rendering
 │   └── config.js        # sites/*.json CRUD
@@ -85,14 +105,16 @@ blueprint/
 └── .github/workflows/   # CI/CD workflows
 ```
 
+The project depends on @mozilla/readability, jsdom, nunjucks and uses commander for CLI option parsing (see package.json for versions).
+
 ## Contributing
 
-Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) first.
+Contributions are welcome. Please read CONTRIBUTING.md and CODE_OF_CONDUCT.md in the repository before submitting pull requests.
 
-## License
+## Status
 
-MIT License — see the [LICENSE](LICENSE) file for details.
+The repository includes GitHub Actions workflows and a maintenance badge indicating active maintenance.
 
 ## Contact
 
-GitHub: [https://github.com/watanabe3tipapa/blueprint](https://github.com/watanabe3tipapa/blueprint)
+GitHub: https://github.com/watanabe3tipapa/blueprint
